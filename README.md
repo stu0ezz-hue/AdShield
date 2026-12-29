@@ -13,14 +13,16 @@ To give users one simple, local protection tool with no paid tier and no account
 - Light and dark popup
 
 ## Requirements
-Google Chrome 120 or later on a computer. Other Chromium browsers are untested. Phones, Firefox and Safari are not supported.
+Google Chrome 120 or later on a computer. Store packages are prepared for Chrome/Edge, Firefox 128+, and Safari (via the AdShield app). Other Chromium browsers are untested. Phones are not supported (desktop Safari/extension via the macOS app only).
 
 ## Install
-1. On this repository's **Releases** page, download `AdShield-extension.zip`.
-2. Unzip it into a folder you will keep. Chrome loads the extension from that folder.
-3. Open `chrome://extensions` and turn on **Developer mode**.
-4. Click **Load unpacked** and select the unzipped folder (the one containing `manifest.json`).
-5. Click the puzzle icon in the toolbar and pin **AdShield**.
+From a store (once published): install AdShield from the Chrome Web Store, Firefox Add-ons, or the App Store, then pin it in the toolbar.
+
+Manual install (developer/unpacked):
+1. On this repository's **Releases** page, download `AdShield-extension.zip` (or build a store package — see Development).
+2. Unzip it into a folder you will keep. The browser loads the extension from that folder.
+3. In Chrome/Edge, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and select the unzipped folder (the one containing `manifest.json`). In Firefox, use `about:debugging` → **This Firefox** → **Load Temporary Add-on** and pick `manifest.json`.
+4. Click the puzzle icon in the toolbar and pin **AdShield**. On Safari, install/build the AdShield app from `dist/safari` in Xcode and enable the extension in Safari Settings.
 
 ## Use
 Click the AdShield icon to turn protection on or off. The current page reloads automatically. Turning protection back on reloads the current tab; other open tabs pick up the change on their next reload.
@@ -61,6 +63,8 @@ npm run build:filters  # rebuild redirects and element-hiding data
 ```
 
 The step that converts `filters/*.txt` into `rules_1.json` and `rules_2.json` is not yet scripted.
+
+Store packages (prepared in `dist/packages/`): `AdShield-chrome-v0.2.0.zip` for the Chrome Web Store/Edge, `AdShield-firefox-v0.2.0.zip` for Firefox (rules split for Firefox limits), and a Safari Xcode project in `dist/safari`. Listing copy, privacy policy, icons, and submission steps live in `store-assets/` (`STORE_LISTING.md`, `PRIVACY_POLICY.md`, `SUBMISSION_GUIDE.md`). Publishing to each store still needs your own store developer account.
 
 ## Limitations
 - YouTube ads stitched into the video stream may not be blocked
