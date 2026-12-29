@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>AdShield</title>
+  <link rel="stylesheet" href="src/popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header>
+      <div class="brand">
+        <span class="logo"><svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 5v6c0 5.2-3.4 9.3-8 11-4.6-1.7-8-5.8-8-11V5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2 4 5v6c0 5.2 3.4 9.3 8 11z" fill="currentColor"/></svg><span class="logo-dot" id="logoDot"></span></span>
+        <h1>AdShield</h1>
+      </div>
+      <p class="subtitle">Your browsing protection</p>
+    </header>
+
+    <div class="status">
+      <span class="indicator" id="indicator"></span>
+      <span id="statusText" role="status">Loading...</span>
+      <input type="checkbox" role="switch" class="switch" id="toggleSwitch" aria-label="Protection" disabled>
+    </div>
+
+    <section class="card">
+      <strong id="blockedCount">0</strong>
+      <span class="stat-label">Blocked Requests</span>
+      <span class="stat-description">Matched rules on this tab</span>
+    </section>
+
+    <button type="button" id="toggleButton" disabled>
+      <span id="buttonText">Loading...</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+    </button>
+
+    <footer><svg class="small" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>AdShield v0.2.0 • Extension</span><svg class="small" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 5v6c0 5.2-3.4 9.3-8 11-4.6-1.7-8-5.8-8-11V5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2 4 5v6c0 5.2 3.4 9.3 8 11z" fill="currentColor"/></svg></footer>
+  </main>
+  <script src="src/popup.js"></script>
+</body>
+</html>

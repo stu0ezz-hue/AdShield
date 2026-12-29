@@ -1,0 +1,23 @@
+{
+  "name": "adshield",
+  "version": "0.2.0",
+  "description": "Privacy-focused ad and tracker blocking browser extension",
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "build:filters": "node scripts/fix-redirects.mjs && node scripts/build-cosmetic.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@adguard/dnr-converter": "^2.1.1",
+    "@adguard/re2-wasm": "^1.2.0",
+    "typescript": "^7.1.2"
+  }
+}

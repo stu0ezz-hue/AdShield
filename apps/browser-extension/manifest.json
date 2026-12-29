@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "AdShield",
+  "version": "0.2.0",
+  "description": "Block ads and trackers while browsing.",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "adshield_rules",
+        "enabled": true,
+        "path": "rules.json"
+      },
+      {
+        "id": "easylist_rules",
+        "enabled": true,
+        "path": "rules_1.json"
+      },
+      {
+        "id": "easyprivacy_rules",
+        "enabled": true,
+        "path": "rules_2.json"
+      }
+    ]
+  },
+  "action": {
+    "default_title": "AdShield",
+    "default_popup": "popup.html"
+  },
+  "minimum_chrome_version": "120",
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "resources/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

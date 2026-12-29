@@ -1,0 +1,13 @@
+node_modules/
+dist/
+_metadata/
+backups/
+*.tar.gz
+*.zip
+*.pem
+*.crx
+.env
+.env.*
+.DS_Store
+__MACOSX/
+*.log
